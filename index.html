@@ -1094,6 +1094,24 @@
             }
         }
     </style>
+
+
+<!-- Google Analytics -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SE4KBX9NKC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SE4KBX9NKC');
+</script>
+
+
+
+
+    
 </head>
 <body>
     <!-- Navigation -->
@@ -1841,7 +1859,68 @@
         // Check on scroll
         window.addEventListener('scroll', fadeInOnScroll);
     </script>
+
+
+    <script>
+// Portfolio Analytics Tracking
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Track all project links and buttons
+    setTimeout(function() {
+        const elementsToTrack = [
+            'a[href*="github"]',
+            'a[href*="project"]', 
+            'a[href*="demo"]',
+            '.project',
+            '.card',
+            'button',
+            '[data-project]'
+        ];
+        
+        elementsToTrack.forEach(selector => {
+            document.querySelectorAll(selector).forEach(element => {
+                element.addEventListener('click', function() {
+                    const elementText = this.textContent?.trim().substring(0, 50) || 'Unknown Element';
+                    const elementHref = this.getAttribute('href') || 'No URL';
+                    
+                    gtag('event', 'portfolio_click', {
+                        'element_text': elementText,
+                        'element_type': this.tagName,
+                        'link_destination': elementHref,
+                        'event_category': 'engagement'
+                    });
+                    
+                    console.log('📊 Tracked click:', elementText);
+                });
+            });
+        });
+        
+        // Track resume downloads specifically
+        document.querySelectorAll('a[href*="resume"], a[href*="cv"], a[download]').forEach(link => {
+            link.addEventListener('click', function() {
+                gtag('event', 'resume_download', {
+                    'file_name': this.getAttribute('href'),
+                    'event_category': 'conversion'
+                });
+                console.log('📄 Tracked resume download');
+            });
+        });
+        
+        console.log('🎯 Portfolio analytics tracking activated');
+    }, 1000);
+    
+});
+</script>
+
+
+
+
+
+
+
+    
 </body>
 
 </html>
+
 
